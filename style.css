@@ -1,0 +1,151 @@
+/* Responsive portfolio stylesheet - EdBytes Milestone 2 */
+:root {
+  --page: #eee9f8;
+  --ink: #25263a;
+  --muted: #66657b;
+  --accent: #6252b7;
+  --card: #ffffff;
+  --line: #ded8ee;
+  --tag: #eeeafa;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.site-header, main, footer {
+  width: min(100% - 40px, 826px);
+  margin-inline: auto;
+}
+
+.site-header { padding: 30px 0 0; }
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.7rem);
+  letter-spacing: -0.5px;
+}
+
+.role { margin: 4px 0 18px; color: var(--muted); }
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 6px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: #38364c;
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.nav-list a:hover, .nav-list a:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+main { padding-top: 34px; }
+
+section { margin: 0 0 42px; scroll-margin-top: 18px; }
+
+h2 { margin: 0 0 16px; font-size: 1.55rem; }
+h3 { margin: 22px 0 8px; font-size: 1.05rem; }
+
+.intro { max-width: 650px; margin: 0 0 16px; }
+.education { margin: 0; color: var(--muted); font-size: .92rem; }
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.skills > div {
+  min-height: 68px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.skills dt { font-weight: 700; font-size: .92rem; }
+.skills dd { margin: 1px 0 0; color: #454451; font-size: .91rem; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 17px 18px 16px;
+  border: 1px solid #e5e0ef;
+  border-top: 4px solid var(--accent);
+  border-radius: 11px;
+  background: var(--card);
+}
+
+.card h3 { margin: 0 0 7px; font-size: 1rem; }
+.card p { margin: 0 0 14px; color: #393943; font-size: .94rem; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+}
+
+.tags li {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--tag);
+  color: #514b6b;
+  font-size: .78rem;
+}
+
+footer {
+  padding: 0 0 24px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+@media (max-width: 650px) {
+  .site-header, main, footer { width: min(100% - 28px, 520px); }
+  .site-header { padding-top: 20px; }
+  main { padding-top: 30px; }
+  .skills { grid-template-columns: 1fr; gap: 8px; }
+  .skills > div { min-height: auto; }
+  .cards { grid-template-columns: 1fr; gap: 12px; }
+  section { margin-bottom: 34px; }
+  .card { padding: 15px; }
+}
+
+@media (min-width: 651px) and (max-width: 850px) {
+  .skills, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
